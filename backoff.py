@@ -8,4 +8,4 @@ def backoff_delays(attempts, base=1.0, max_delay=30.0):
 
 def total_wait(delays):
     """Total seconds spent waiting."""
-    return sum(delays)
+    return sum(d for d in delays)
