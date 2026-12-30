@@ -8,3 +8,7 @@ def test_first_delays():
 
 def test_total_wait():
     assert total_wait([1, 2, 3]) == 6
+
+
+def test_capped():
+    assert backoff_delays(7)[-1] == 30.0
