@@ -3,6 +3,8 @@ def backoff_delays(attempts, base=1.0, max_delay=30.0):
     delays = []
     for attempt in range(attempts):
         delays.append(base * 2 ** attempt)
+    if delays:
+        delays[-1] = min(delays[-1], max_delay)
     return delays
 
 
